@@ -274,6 +274,18 @@ services:
       api:
         condition: service_healthy
 
+  worker_purge_ai_conversations:
+    <<: *policyclue_defaults
+    container_name: worker_purge_ai_conversations
+    networks:
+      - backend
+    entrypoint: ["sh", "-c", "python3 worker.py purge_ai_conversations"]
+    depends_on:
+      db:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+
   worker_m365_subscriptions:
     <<: *policyclue_defaults
     container_name: worker_m365_subscriptions
